@@ -3,17 +3,13 @@ const WA_LINK = 'https://wa.me/593224740050'
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Fondo con gradiente y patrón de puntos */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1A1A2E] via-[#3d0c09] to-[#C0392B]" />
+      {/* Fondo con imagen real de comida china */}
       <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-        }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=1920&q=80')` }}
       />
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+      {/* Overlay oscuro */}
+      <div className="absolute inset-0 bg-black/60" />
 
       {/* Contenido */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 py-32 text-center w-full">

@@ -1,52 +1,39 @@
 import { useState } from 'react'
 import { menuItems, categories, type MenuItem } from '../data/menuItems'
 
-const categoryEmoji: Record<string, string> = {
-  Especialidades:    '⭐',
-  'Chaulafán':       '🍚',
-  Arroz:             '🍚',
-  Entradas:          '🥟',
-  Planchas:          '🍳',
-  Tallarines:        '🍜',
-  Corvinas:          '🐟',
-  Chancho:           '🥩',
-  Lomo:              '🥩',
-  Camarones:         '🦐',
-  'Platos Especiales': '🍲',
-  'Plato Infantil':  '👶',
-  Bebidas:           '🥤',
-}
-
-const categoryGradient: Record<string, string> = {
-  Especialidades:    'from-amber-900 to-amber-700',
-  'Chaulafán':       'from-yellow-900 to-yellow-700',
-  Arroz:             'from-yellow-800 to-amber-600',
-  Entradas:          'from-green-900 to-green-700',
-  Planchas:          'from-orange-900 to-orange-700',
-  Tallarines:        'from-yellow-900 to-orange-700',
-  Corvinas:          'from-blue-900 to-blue-700',
-  Chancho:           'from-red-900 to-red-700',
-  Lomo:              'from-rose-900 to-rose-700',
-  Camarones:         'from-pink-900 to-pink-700',
-  'Platos Especiales': 'from-purple-900 to-purple-700',
-  'Plato Infantil':  'from-sky-900 to-sky-700',
-  Bebidas:           'from-teal-900 to-teal-700',
+const categoryImages: Record<string, string> = {
+  'Especialidades':    'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80',
+  'Chaulafán':         'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80',
+  'Arroz':             'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80',
+  'Entradas':          'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400&q=80',
+  'Planchas':          'https://images.unsplash.com/photo-1544025162-d76538485fa5?w=400&q=80',
+  'Tallarines':        'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&q=80',
+  'Corvinas':          'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=80',
+  'Chancho':           'https://images.unsplash.com/photo-1544025162-d76538485fa5?w=400&q=80',
+  'Lomo':              'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=400&q=80',
+  'Camarones':         'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&q=80',
+  'Platos Especiales': 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&q=80',
+  'Plato Infantil':    'https://images.unsplash.com/photo-1562802378-063ec186a863?w=400&q=80',
+  'Bebidas':           'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80',
 }
 
 const WA_BASE = 'https://wa.me/593224740050?text='
 
 const MenuCard = ({ item }: { item: MenuItem }) => {
-  const emoji    = categoryEmoji[item.category]   ?? '🍽️'
-  const gradient = categoryGradient[item.category] ?? 'from-gray-800 to-gray-600'
-  const waMsg    = encodeURIComponent(`Hola, quiero pedir: ${item.name} (${item.price})`)
+  const waMsg = encodeURIComponent(`Hola, quiero pedir: ${item.name} (${item.price})`)
 
   return (
     <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md hover:border-red-100 transition-all duration-200 group">
-      {/* Imagen placeholder */}
-      <div className={`relative h-44 bg-gradient-to-br ${gradient} flex items-center justify-center`}>
-        <span className="text-6xl opacity-70 group-hover:scale-110 transition-transform duration-200">
-          {emoji}
-        </span>
+      <div className="relative h-48 overflow-hidden rounded-t-2xl">
+        <img
+          src={categoryImages[item.category] ?? categoryImages['Especialidades']}
+          alt={item.name}
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+          onError={(e) => {
+            e.currentTarget.src = 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&q=80'
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
         <span className="absolute top-3 left-3 bg-black/40 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-full">
           {item.category}
         </span>
